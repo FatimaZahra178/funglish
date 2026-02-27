@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funglish - Learn English Online</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: '#1E3A8A',
+            'royal-dark': '#1E3A6E',
+            lime: '#84CC16',
+            'lime-dark': '#65A30D',
+            'lime-light': '#BEF264'
+          },
+          fontFamily: {
+            nunito: ['Nunito', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .gradient-text {
+      background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .blob {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: blob 8s ease-in-out infinite;
+    }
+    @keyframes blob {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .float-animation {
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .whatsapp-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: #25D366;
+      animation: pulse-ring 2s ease-out infinite;
+      z-index: -1;
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(30, 58, 138, 0.25);
+    }
+    .skill-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #84CC16 0%, #1E3A8A 100%);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+    .badge-shine {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #fbbf24 100%);
+      background-size: 200% 200%;
+      animation: shine 3s ease-in-out infinite;
+    }
+    @keyframes shine {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-poppins bg-white overflow-x-hidden">
+  <div id="app" class="w-full h-full overflow-auto">
+   <!-- Header -->
+   <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20">
+      <!-- Logo -->
+     
+      <img src="images/logo1.png" alt="Funglish Logo" class="h-10 sm:h-[50px] w-auto cursor-pointer">
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+       <a href="#method" class="text-gray-600 hover:text-royal font-medium transition-colors" data-translate="nav_method">Methodology</a> <a href="#skills" class="text-gray-600 hover:text-royal font-medium transition-colors" data-translate="nav_skills">Skills</a> <a href="#about" class="text-gray-600 hover:text-royal font-medium transition-colors" data-translate="nav_about">About</a>
+      </nav><!-- Right Actions -->
+      <div class="flex items-center gap-3">
+       <!-- Language Toggle -->
+       <div class="relative">
+        <button id="langToggle" class="flex items-center gap-2 px-3 py-2 rounded-full bg-gray-50 hover:bg-gray-100 transition-colors border border-gray-200">
+         <svg class="w-5 h-5 text-royal" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+         </svg><span id="currentLang" class="text-sm font-semibold text-royal">EN</span>
+         <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div id="langDropdown" class="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden opacity-0 invisible transition-all duration-200 transform translate-y-2">
+         <button data-lang="en" class="lang-option w-full px-4 py-3 text-left hover:bg-royal hover:text-white transition-colors flex items-center gap-3"> <span class="text-lg">🇬🇧</span> <span class="font-medium">English</span> </button> <button data-lang="fr" class="lang-option w-full px-4 py-3 text-left hover:bg-royal hover:text-white transition-colors flex items-center gap-3"> <span class="text-lg">🇫🇷</span> <span class="font-medium">Français</span> </button> <button data-lang="ar" class="lang-option w-full px-4 py-3 text-left hover:bg-royal hover:text-white transition-colors flex items-center gap-3"> <span class="text-lg">🇸🇦</span> <span class="font-medium">العربية</span> </button>
+        </div>
+       </div><!-- CTA Button --> <a href="https://wa.me/message/YUGJXWPXHHR2O1" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 bg-lime hover:bg-lime-dark text-white font-bold px-5 py-2.5 rounded-full transition-all shadow-lg shadow-lime/30 hover:shadow-lime/50 hover:scale-105"> <span data-translate="cta_short" id="headerCta">Start Free</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg></a>
+      </div>
+     </div>
+    </div>
+   </header><!-- Hero Section -->
+   <section class="relative pt-24 sm:pt-32 pb-16 sm:pb-24 overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 bg-gradient-to-br from-royal/5 via-white to-lime/5"></div>
+    <div class="absolute top-20 right-0 w-96 h-96 bg-lime/20 blob opacity-50"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-royal/10 blob opacity-50" style="animation-delay: 4s;"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left Content -->
+      <div class="text-center lg:text-left space-y-6 sm:space-y-8">
+       <!-- Badge -->
+       <div class="inline-flex items-center gap-2 bg-lime/10 border border-lime/30 rounded-full px-4 py-2">
+        <span class="w-2 h-2 bg-lime rounded-full animate-pulse"></span> <span class="text-sm font-semibold text-royal" data-translate="badge">100% Free First Session</span>
+       </div>
+       <!-- Hero Logo -->
+       
+        <div class="flex justify-center lg:justify-start mb-4">
+          <img src="images/logo2.png" alt="Funglish Logo" class="h-44 sm:h-52 w-auto">
+        </div>
+
+       <!-- Headline -->
+       <h1 id="heroHeadline" class="font-nunito font-black text-4xl sm:text-5xl lg:text-6xl text-gray-900 leading-tight" data-translate="headline">Master English the <span class="text-royal">'Funglish'</span> Way: <span class="text-lime">No Boredom</span>, Just Progress.</h1><!-- Subheadline -->
+       <p id="heroSubheadline" class="text-lg sm:text-xl text-gray-600 max-w-xl mx-auto lg:mx-0 leading-relaxed" data-translate="subheadline">Learn with a C2 Proficient tutor who makes English simple, interactive, and fun. Your first session is <strong class="text-lime-dark">100% FREE</strong>.</p><!-- CTA Buttons -->
+       <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+        <a href="https://wa.me/message/YUGJXWPXHHR2O1" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-3 bg-royal hover:bg-royal-dark text-white font-bold text-lg px-8 py-4 rounded-full transition-all shadow-xl shadow-royal/30 hover:shadow-royal/50 hover:scale-105">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg><span id="ctaButton" data-translate="cta">Contact us to start your free session</span>
+         <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+         </svg></a> 
+       </div>
+      
+      
+      
+      <br><br><br><br> <br><br>
+      
+      
+      <!-- Right -  Placeholder -->
+      <div class="relative flex justify-center items-center">
+       <div class="relative w-72 h-72 sm:w-96 sm:h-96 float-animation">
+        <!-- Glow Effect -->
+        <div class="absolute inset-0 bg-gradient-to-br from-royal/30 to-lime/30 rounded-full blur-3xl"></div>
+        <!-- Mascot Placeholder -->
+        <div class="relative w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 rounded-[60px] flex flex-col items-center justify-center shadow-2xl shadow-royal/40 border-4 border-white overflow-hidden">
+          <!-- Image Placeholder Container -->
+           <img src="images/photo.jpg" alt="Funglish Mascot" class="w-full h-full object-cover">
+        </div><!-- Floating Elements -->
+        <div class="absolute -top-4 -left-4 w-16 h-16 bg-lime rounded-2xl flex items-center justify-center shadow-xl animate-bounce" style="animation-delay: 0.5s;">
+         <span class="text-2xl">📚</span>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-14 h-14 bg-royal rounded-2xl flex items-center justify-center shadow-xl animate-bounce" style="animation-delay: 1s;">
+         <span class="text-xl">🎯</span>
+        </div>
+        <div class="absolute top-1/2 -left-8 w-12 h-12 bg-yellow-400 rounded-xl flex items-center justify-center shadow-xl animate-bounce" style="animation-delay: 1.5s;">
+         <span class="text-lg">⭐</span>
+        </div>
+       </div>
+      </div>
+
+
+     </div>
+    </div>
+   </section><!-- Methodology Section -->
+   <section id="method" class="py-16 sm:py-24 bg-gradient-to-b from-white via-royal/5 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <!-- Section Header -->
+     <div class="text-center mb-12 sm:mb-16">
+      <div class="inline-flex items-center gap-2 bg-royal/10 rounded-full px-4 py-2 mb-4">
+       <svg class="w-5 h-5 text-royal" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+       </svg><span class="text-sm font-bold text-royal uppercase tracking-wide" data-translate="method_badge">Our Approach</span>
+      </div>
+      <h2 class="font-nunito font-black text-3xl sm:text-4xl lg:text-5xl text-gray-900 mb-4" data-translate="method_title">The <span class="text-royal">Funglish</span> <span class="text-lime">Methodology</span></h2>
+     </div><!-- Method Grid -->
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <!-- Schedule Card -->
+      <div class="card-hover bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+       <div class="w-14 h-14 bg-royal/10 rounded-2xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-royal" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-xl text-gray-900 mb-2" data-translate="schedule_title">Flexible Schedule</h3>
+       <p class="text-gray-600" data-translate="schedule_desc">2 sessions/week + 1 monthly intensive review session for maximum retention.</p>
+      </div><!-- Philosophy Card -->
+      <div class="card-hover bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+       <div class="w-14 h-14 bg-lime/10 rounded-2xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-lime-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-xl text-gray-900 mb-2" data-translate="philosophy_title">Real-World Focus</h3>
+       <p class="text-gray-600" data-translate="philosophy_desc">Learn English as a living language, not boring textbook exercises.</p>
+      </div><!-- Innovation Card -->
+      <div class="card-hover bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+       <div class="w-14 h-14 bg-royal/10 rounded-2xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-royal" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-xl text-gray-900 mb-2" data-translate="innovation_title">Interactive Activities</h3>
+       <p class="text-gray-600" data-translate="innovation_desc">Innovative methods that make learning feel like play, not work.</p>
+      </div><!-- Support Card -->
+      <div class="card-hover bg-white rounded-3xl p-6 shadow-lg border border-gray-100">
+       <div class="w-14 h-14 bg-lime/10 rounded-2xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-lime-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-xl text-gray-900 mb-2" data-translate="support_title">24/7 Support</h3>
+       <p class="text-gray-600" data-translate="support_desc">Personal support even outside class hours. Questions? Just message!</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Core Skills Section -->
+   <section id="skills" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <!-- Section Header -->
+     <div class="text-center mb-12 sm:mb-16">
+      <div class="inline-flex items-center gap-2 bg-lime/10 rounded-full px-4 py-2 mb-4">
+       <svg class="w-5 h-5 text-lime-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+       </svg><span class="text-sm font-bold text-lime-dark uppercase tracking-wide" data-translate="skills_badge">Core Skills</span>
+      </div>
+      <h2 class="font-nunito font-black text-3xl sm:text-4xl lg:text-5xl text-gray-900 mb-4" data-translate="skills_title">Master <span class="text-royal">Every Aspect</span> of English</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-translate="skills_subtitle">Comprehensive training across all essential language skills</p>
+     </div><!-- Skills Grid -->
+     <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
+      <!-- Pronunciation -->
+      <div class="skill-card card-hover rounded-3xl p-6 text-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-royal to-royal-dark rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-lg text-gray-900 mb-2" data-translate="skill_pronunciation">Pronunciation &amp; Reading</h3>
+       <p class="text-sm text-gray-500" data-translate="skill_pronunciation_desc">Sound like a native speaker</p>
+      </div><!-- Writing -->
+      <div class="skill-card card-hover rounded-3xl p-6 text-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-lime to-lime-dark rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-lg text-gray-900 mb-2" data-translate="skill_writing">Writing</h3>
+       <p class="text-sm text-gray-500" data-translate="skill_writing_desc">Express yourself clearly</p>
+      </div><!-- Listening -->
+      <div class="skill-card card-hover rounded-3xl p-6 text-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-royal to-royal-dark rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-lg text-gray-900 mb-2" data-translate="skill_listening">Listening &amp; Phonetics</h3>
+       <p class="text-sm text-gray-500" data-translate="skill_listening_desc">Understand the accent</p>
+      </div><!-- Vocabulary -->
+      <div class="skill-card card-hover rounded-3xl p-6 text-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-lime to-lime-dark rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-lg text-gray-900 mb-2" data-translate="skill_vocabulary">Vocabulary</h3>
+       <p class="text-sm text-gray-500" data-translate="skill_vocabulary_desc">Expand your word bank</p>
+      </div><!-- Grammar -->
+      <div class="skill-card card-hover rounded-3xl p-6 text-center">
+       <div class="w-16 h-16 bg-gradient-to-br from-royal to-royal-dark rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+       </div>
+       <h3 class="font-nunito font-bold text-lg text-gray-900 mb-2" data-translate="skill_grammar">Conjugation &amp; Grammar</h3>
+       <p class="text-sm text-gray-500" data-translate="skill_grammar_desc">Master the rules</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-16 sm:py-24 bg-gradient-to-b from-white via-lime/5 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><!-- Right - Content -->
+     <div class="space-y-6">
+      <div class="inline-flex items-center gap-2 bg-royal/10 rounded-full px-4 py-2">
+       <svg class="w-5 h-5 text-royal" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+       </svg><span class="text-sm font-bold text-royal uppercase tracking-wide" data-translate="about_badge">Meet Your Tutor</span>
+      </div>
+      
+      <p id="tutorDescription" class="text-lg text-gray-600 leading-relaxed" data-translate="about_desc">I bring a unique perspective to language learning. My background allows me to create innovative, engaging lessons that truly stick.</p><!-- Experience Points -->
+      <div class="space-y-4">
+       <div class="flex items-start gap-4">
+        <div class="w-10 h-10 bg-lime/10 rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-5 h-5 text-lime-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="font-bold text-gray-900" data-translate="exp1_title">Centre Almaarifa Experience</h4>
+         
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <div class="w-10 h-10 bg-royal/10 rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-5 h-5 text-lime-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="font-bold text-gray-900" data-translate="exp2_title">Private Homeschooling Since 2023</h4>
+         
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <div class="w-10 h-10 bg-lime/10 rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-5 h-5 text-lime-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="font-bold text-gray-900" data-translate="exp3_title">EF SET C2 Certified (75/100)</h4>
+        </div>
+       </div>
+      </div><!-- CTA --> <a href="https://wa.me/message/YUGJXWPXHHR2O1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-royal hover:bg-royal-dark text-white font-bold text-lg px-8 py-4 rounded-full transition-all shadow-xl shadow-royal/30 hover:shadow-royal/50 hover:scale-105"> <span data-translate="about_cta">Start Learning Today</span>
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+       </svg></a>
+     </div>
+    </div>
+   </section>
+  </div><!-- CTA Section -->
+  <section class="py-16 sm:py-24 bg-gradient-to-br from-royal via-royal-dark to-royal">
+   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="space-y-8">
+     <div class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2">
+      <span class="w-2 h-2 bg-lime rounded-full animate-pulse"></span> <span class="text-sm font-bold text-white uppercase tracking-wide" data-translate="final_badge">Limited Spots Available</span>
+     </div>
+     <h2 class="font-nunito font-black text-3xl sm:text-4xl lg:text-5xl text-white" data-translate="final_title">Ready to Start Your <span class="text-lime-light">English Journey</span>?</h2>
+     <p class="text-xl text-white/80 max-w-2xl mx-auto" data-translate="final_subtitle">Your first session is completely FREE. No commitment, no pressure-just pure learning fun!</p><a href="https://wa.me/message/YUGJXWPXHHR2O1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-lime hover:bg-lime-dark text-white font-bold text-xl px-10 py-5 rounded-full transition-all shadow-2xl shadow-lime/40 hover:shadow-lime/60 hover:scale-105">
+      <svg class="w-7 h-7" fill="currentColor" viewbox="0 0 24 24">
+       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg><span data-translate="final_cta">Contact Us to Start Your Free Session</span>
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      </svg></a>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+     <!-- Logo -->
+    
+     
+     <!-- Copyright -->
+     <p class="text-gray-400 text-sm text-center" data-translate="footer_copyright">© 2026 Funglish. All rights reserved. Made with 💚 for learners.</p>
+     
+    </div>
+   </div>
+  </footer><!-- Floating WhatsApp Button --> <a href="https://wa.me/message/YUGJXWPXHHR2O1" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 whatsapp-pulse w-16 h-16 bg-[#25D366] hover:bg-[#20BD5A] rounded-full flex items-center justify-center shadow-2xl transition-all hover:scale-110">
+   <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+   </svg></a>
+  <script>
+    // Translations
+    const translations = {
+      en: {
+        nav_method: "Methodology",
+        nav_skills: "Skills",
+        nav_about: "About",
+        cta_short: "Start Free",
+        badge: "100% Free First Session",
+        headline: "Master English the 'Funglish' Way - No Boredom, Just Progress.",
+        subheadline: "Learn with a C2 Proficient tutor who makes English simple, interactive, and fun. Your first session is 100% FREE.",
+        cta: "Contact us to start your free session",
+        learn_more: "Learn More",
+        students: "Happy Students",
+        rating: "5.0 Rating",
+        mascot_bubble: "Let's Learn! 🎉",
+        mascot_placeholder: "Animated Mascot\nComing Soon!",
+        method_badge: "Our Approach",
+        method_title: "The Funglish Methodology",
+        method_subtitle: "Learning English as a language, not a school subject. We focus on real-world use.",
+        schedule_title: "Flexible Schedule",
+        schedule_desc: "2 sessions/week + 1 monthly intensive review session for maximum retention.",
+        philosophy_title: "Real-World Focus",
+        philosophy_desc: "Learn English as a living language, not boring textbook exercises.",
+        innovation_title: "Interactive Activities",
+        innovation_desc: "Innovative methods that make learning feel like play, not work.",
+        support_title: "24/7 Support",
+        support_desc: "Personal support even outside class hours. Questions? Just message!",
+        skills_badge: "Core Skills",
+        skills_title: "Master Every Aspect of English",
+        skills_subtitle: "Comprehensive training across all essential language skills",
+        skill_pronunciation: "Pronunciation & Reading",
+        skill_pronunciation_desc: "Sound like a native speaker",
+        skill_writing: "Writing",
+        skill_writing_desc: "Express yourself clearly",
+        skill_listening: "Listening & Phonetics",
+        skill_listening_desc: "Understand the accent",
+        skill_vocabulary: "Vocabulary",
+        skill_vocabulary_desc: "Expand your word bank",
+        skill_grammar: "Conjugation & Grammar",
+        skill_grammar_desc: "Master the rules",
+        about_badge: "Meet Your Tutor",
+        about_title: "Passionate Educator & Tech Enthusiast",
+        about_desc: "As a 4th-year Software Engineering student with a deep passion for education, I bring a unique perspective to language learning. My technical background allows me to create innovative, engaging lessons that truly stick.",
+        about_quote: "\"Teaching isn't just my job—it's my passion. Every student's success is my success.\"",
+        stat_years: "Years Teaching",
+        stat_students: "Students",
+        stat_level: "Level",
+        cert_title: "EF SET Certified",
+        exp1_title: "Centre Almaarifa Experience",
+        exp2_title: "Private Homeschooling Since 2023",
+        exp3_title: "EF SET C2 Certified (75/100)",
+        about_cta: "Start Learning Today",
+        final_badge: "Limited Spots Available",
+        final_title: "Ready to Start Your English Journey?",
+        final_subtitle: "Your first session is completely FREE. No commitment, no pressure-just pure learning fun!",
+        final_cta: "Contact Us to Start Your Free Session",
+        footer_copyright: "© 2026 Funglish. All rights reserved. Made with 💚 for learners."
+      },
+      fr: {
+        nav_method: "Méthodologie",
+        nav_skills: "Compétences",
+        nav_about: "À Propos",
+        cta_short: "Essai Gratuit",
+        badge: "1ère Session 100% Gratuite",
+        headline: "Maîtrisez l'Anglais à la Façon 'Funglish' : Fini l'Ennui, Place au Progrès.",
+        subheadline: "Apprenez avec une tutrice C2 qui rend l'anglais simple, interactif et amusant. Votre première session est 100% GRATUITE.",
+        cta: "Contactez-nous pour votre session gratuite",
+        learn_more: "En Savoir Plus",
+        students: "Étudiants Satisfaits",
+        rating: "Note 5.0",
+        mascot_bubble: "Apprenons! 🎉",
+        mascot_placeholder: "Mascotte Animée\nBientôt Disponible!",
+        method_badge: "Notre Approche",
+        method_title: "La Méthodologie Funglish",
+        method_subtitle: "Apprendre l'anglais comme une langue, pas une matière scolaire. Focus sur l'usage réel.",
+        schedule_title: "Horaires Flexibles",
+        schedule_desc: "2 sessions/semaine + 1 session de révision intensive mensuelle.",
+        philosophy_title: "Focus Monde Réel",
+        philosophy_desc: "Apprenez l'anglais vivant, pas des exercices ennuyeux.",
+        innovation_title: "Activités Interactives",
+        innovation_desc: "Méthodes innovantes qui font de l'apprentissage un jeu.",
+        support_title: "Support 24/7",
+        support_desc: "Assistance personnelle même hors cours. Questions? Écrivez-nous!",
+        skills_badge: "Compétences Clés",
+        skills_title: "Maîtrisez Tous les Aspects de l'Anglais",
+        skills_subtitle: "Formation complète sur toutes les compétences linguistiques essentielles",
+        skill_pronunciation: "Prononciation & Lecture",
+        skill_pronunciation_desc: "Parlez comme un natif",
+        skill_writing: "Écriture",
+        skill_writing_desc: "Exprimez-vous clairement",
+        skill_listening: "Écoute & Phonétique",
+        skill_listening_desc: "Comprenez l'accent",
+        skill_vocabulary: "Vocabulaire",
+        skill_vocabulary_desc: "Enrichissez votre lexique",
+        skill_grammar: "Conjugaison & Grammaire",
+        skill_grammar_desc: "Maîtrisez les règles",
+        about_badge: "Votre Tuteur",
+        about_title: "Éducateur Passionné & Technophile",
+        about_desc: "J'apporte une perspective unique à l'apprentissage des langues.Mon expérience me permet de créer des leçons innovantes et engageantes.",
+        about_quote: "\"Enseigner n'est pas qu'un métier—c'est ma passion. Le succès de chaque étudiant est mon succès.\"",
+        stat_years: "Ans d'Enseignement",
+        stat_students: "Étudiants",
+        stat_level: "Niveau",
+        cert_title: "Certifié EF SET",
+        exp1_title: "Expérience Centre Almaarifa",
+        exp1_desc: "Tutorat professionnel dans un environnement éducatif établi",
+        exp2_title: "Cours Particuliers Depuis 2023",
+        exp2_desc: "Enseignement personnalisé adapté aux besoins de chaque étudiant",
+        exp3_title: "Certifié EF SET C2 (75/100)",
+        exp3_desc: "Certification de compétence reconnue internationalement",
+        about_cta: "Commencez Aujourd'hui",
+        final_badge: "Places Limitées",
+        final_title: "Prêt à Commencer Votre Voyage Anglais?",
+        final_subtitle: "Votre première session est entièrement GRATUITE. Sans engagement, sans pression-juste du plaisir d'apprendre!",
+        final_cta: "Contactez-nous pour Votre Session Gratuite",
+        footer_copyright: "© 2026 Funglish. Tous droits réservés. Fait avec 💚 pour les apprenants."
+      },
+      ar: {
+        nav_method: "المنهجية",
+        nav_skills: "المهارات",
+        nav_about: "عن المعلم",
+        cta_short: "ابدأ مجاناً",
+        badge: "الحصة الأولى مجانية 100%",
+        headline: "أتقن الإنجليزية بطريقة 'ممتعة': لا ملل، فقط تقدم.",
+        subheadline: "تعلم مع معلمة إنجليزي C2 تجعل الإنجليزية بسيطة وتفاعلية وممتعة. حصتك الأولى مجانية 100%.",
+        cta: "تواصل معنا لبدء حصتك المجانية",
+        learn_more: "اعرف المزيد",
+        students: "طلاب سعداء",
+        rating: "تقييم 5.0",
+        mascot_bubble: "هيا نتعلم! 🎉",
+        mascot_placeholder: "الشخصية المتحركة\nقريباً!",
+        method_badge: "نهجنا",
+        method_title: "منهجية Funglish",
+        method_subtitle: "تعلم الإنجليزية كلغة، ليس كمادة دراسية. نركز على الاستخدام الحقيقي.",
+        schedule_title: "جدول مرن",
+        schedule_desc: "حصتان أسبوعياً + حصة مراجعة مكثفة شهرية.",
+        philosophy_title: "تركيز على الواقع",
+        philosophy_desc: "تعلم الإنجليزية الحية، ليس تمارين مملة.",
+        innovation_title: "أنشطة تفاعلية",
+        innovation_desc: "طرق مبتكرة تجعل التعلم متعة.",
+        support_title: "دعم 24/7",
+        support_desc: "دعم شخصي حتى خارج أوقات الحصص. أسئلة؟ راسلني!",
+        skills_badge: "المهارات الأساسية",
+        skills_title: "أتقن كل جوانب الإنجليزية",
+        skills_subtitle: "تدريب شامل على جميع المهارات اللغوية الأساسية",
+        skill_pronunciation: "النطق والقراءة",
+        skill_pronunciation_desc: "تحدث كمتحدث أصلي",
+        skill_writing: "الكتابة",
+        skill_writing_desc: "عبر عن نفسك بوضوح",
+        skill_listening: "الاستماع والصوتيات",
+        skill_listening_desc: "افهم كل اللهجة",
+        skill_vocabulary: "المفردات",
+        skill_vocabulary_desc: "وسع قاموسك اللغوي",
+        skill_grammar: "التصريف والقواعد",
+        skill_grammar_desc: "أتقن القواعد",
+        about_badge: "تعرف على معلمتك",
+        about_desc: " أقدم منظوراً فريداً لتعلم اللغات, خلفيتي التقنية تمكنني من إنشاء دروس مبتكرة وجذابة.",
+        about_quote: "\"التدريس ليس مجرد عمل—إنه شغفي. نجاح كل طالب هو نجاحي.\"",
+        stat_years: "سنوات تدريس",
+        stat_students: "طالب",
+        stat_level: "المستوى",
+        cert_title: "معتمد EF SET",
+        exp1_title: "خبرة مركز المعرفة",
+        exp1_desc: "خبرة تدريس مهنية في بيئة تعليمية راسخة",
+        exp2_title: "دروس خصوصية منذ 2023",
+        exp2_desc: "تعليم فردي مخصص لاحتياجات كل طالب",
+        exp3_title: "معتمد EF SET C2 (75/100)",
+        exp3_desc: "شهادة كفاءة معترف بها دولياً",
+        about_cta: "ابدأ التعلم اليوم",
+        final_badge: "أماكن محدودة",
+        final_title: "مستعد لبدء رحلتك مع الإنجليزية؟",
+        final_subtitle: "حصتك الأولى مجانية تماماً. بدون التزام، بدون ضغط-فقط متعة التعلم!",
+        final_cta: "تواصل معنا لبدء حصتك المجانية",
+        footer_copyright: "© 2026 Funglish. جميع الحقوق محفوظة. صنع بـ 💚 للمتعلمين."
+      }
+    };
+
+    const langNames = { en: 'EN', fr: 'FR', ar: 'AR' };
+    let currentLang = 'en';
+
+    // Language toggle functionality
+    const langToggle = document.getElementById('langToggle');
+    const langDropdown = document.getElementById('langDropdown');
+    const currentLangDisplay = document.getElementById('currentLang');
+
+    langToggle.addEventListener('click', () => {
+      langDropdown.classList.toggle('opacity-0');
+      langDropdown.classList.toggle('invisible');
+      langDropdown.classList.toggle('translate-y-2');
+    });
+
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        setLanguage(lang);
+        langDropdown.classList.add('opacity-0', 'invisible', 'translate-y-2');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langToggle.contains(e.target) && !langDropdown.contains(e.target)) {
+        langDropdown.classList.add('opacity-0', 'invisible', 'translate-y-2');
+      }
+    });
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      currentLangDisplay.textContent = langNames[lang];
+      
+      // Update RTL for Arabic
+      if (lang === 'ar') {
+        document.documentElement.setAttribute('dir', 'rtl');
+        document.body.style.fontFamily = "'Noto Sans Arabic', 'Poppins', sans-serif";
+      } else {
+        document.documentElement.setAttribute('dir', 'ltr');
+        document.body.style.fontFamily = "'Poppins', sans-serif";
+      }
+      
+      // Update all translatable elements
+      document.querySelectorAll('[data-translate]').forEach(el => {
+        const key = el.dataset.translate;
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Default config for Element SDK
+    const defaultConfig = {
+      hero_headline: "Master English the 'Funglish' Way : No Boredom, Just Progress.",
+      hero_subheadline: "Learn with a C2 Proficient tutor who makes English simple, interactive, and fun. Your first session is 100% FREE.",
+      cta_text: "Contact us to start your free session",
+      tutor_title: "4th-year Software Engineering student with a passion for education",
+      primary_color: "#1E3A8A",
+      secondary_color: "#84CC16",
+      text_color: "#111827",
+      bg_color: "#FFFFFF",
+      accent_color: "#25D366",
+      font_family: "Poppins",
+      font_size: 16
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update hero headline
+          const headline = document.getElementById('heroHeadline');
+          if (headline && config.hero_headline) {
+            headline.innerHTML = config.hero_headline
+              .replace("'Funglish'", "<span class='text-royal'>'Funglish'</span>")
+              .replace("No Boredom", "<span class='text-lime'>No Boredom</span>");
+          }
+          
+          // Update hero subheadline
+          const subheadline = document.getElementById('heroSubheadline');
+          if (subheadline && config.hero_subheadline) {
+            subheadline.innerHTML = config.hero_subheadline
+              .replace("C2 Proficient tutor", "<strong class='text-royal'>C2 Proficient tutor</strong>")
+              .replace("100% FREE", "<strong class='text-lime-dark'>100% FREE</strong>");
+          }
+          
+          // Update CTA button text
+          const ctaButton = document.getElementById('ctaButton');
+          if (ctaButton && config.cta_text) {
+            ctaButton.textContent = config.cta_text;
+          }
+          
+          // Update tutor description
+          const tutorDesc = document.getElementById('tutorDescription');
+          if (tutorDesc && config.tutor_title) {
+            tutorDesc.textContent = config.tutor_title;
+          }
+          
+          // Apply font
+          if (config.font_family) {
+            document.body.style.fontFamily = `${config.font_family}, Poppins, sans-serif`;
+          }
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.bg_color || defaultConfig.bg_color,
+              set: (v) => { config.bg_color = v; window.elementSdk.setConfig({ bg_color: v }); }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (v) => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["hero_headline", config.hero_headline || defaultConfig.hero_headline],
+          ["hero_subheadline", config.hero_subheadline || defaultConfig.hero_subheadline],
+          ["cta_text", config.cta_text || defaultConfig.cta_text],
+          ["tutor_title", config.tutor_title || defaultConfig.tutor_title]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d40bbc41195334a',t:'MTc3MjEyMjQ0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
